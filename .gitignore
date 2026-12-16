@@ -8,7 +8,8 @@ desktop.ini
 # Editors
 .vscode/
 .idea/
-*.swpnode_modules/
+*.swp
+node_modules/
 *.db
 *.db-shm
 *.db-wal

@@ -98,9 +98,9 @@ Gör så här när en ny version gör appen trasig, till exempel om rökningstes
 
 4.  **Laga `main`.** Den trasiga commiten ligger annars kvar och driftsätts igen vid nästa push:
 
-    git revert --no-edit HEAD
-    git push
-    gh run watch
+        git revert --no-edit HEAD
+        git push
+        gh run watch
 
 ## Logs
 

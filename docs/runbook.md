@@ -49,23 +49,23 @@ En ändring går ut genom en push till `main`. Pipelinen _Infra and Deploy Pipel
 
 Steg för steg:
 
-1. Gör ändringen på en egen gren och öppna en pull request. Den kör bara bygget och testerna, och driftsätter inte:
+1.  Gör ändringen på en egen gren och öppna en pull request. Den kör bara bygget och testerna, och driftsätter inte:
 
-   git switch -c min-andring
-   git commit -am "feat: min ändring"
-   git push -u origin min-andring
-   gh pr create --fill
-   gh pr checks
+        git switch -c min-andring
+        git commit -am "feat: min ändring"
+        git push -u origin min-andring
+        gh pr create --fill
+        gh pr checks
 
-2. Är kontrollen grön, slå ihop till `main`, och följ körningen:
+2.  Är kontrollen grön, slå ihop till `main`, och följ körningen:
 
-   gh pr merge --merge
-   gh run watch
+        gh pr merge --merge
+        gh run watch
 
-3. **Så ser du att det fungerade:** körningen slutar med `completed with 'success'`, och `/health` visar din commits id:
+3.  **Så ser du att det fungerade:** körningen slutar med `completed with 'success'`, och `/health` visar din commits id:
 
-   curl https://app-waypoint-saenkky.azurewebsites.net/health
-   git rev-parse origin/main
+    curl https://app-waypoint-saenkky.azurewebsites.net/health
+    git rev-parse origin/main
 
 **Bygga upp allt från en tom resursgrupp**, utan någon ändring i koden:
 
@@ -82,8 +82,9 @@ Gör så här när en ny version gör appen trasig, till exempel om rökningstes
 
 1.  **Hitta den senaste gröna körningen:**
 
-    RUN_ID=$(gh run list --workflow infra-deploy-pipeline.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
-       echo "$RUN_ID"
+        RUN_ID=$(gh run list --workflow infra-deploy-pipeline.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+
+        echo "$RUN_ID"
 
 2.  **Kör om den.** Pipelinen driftsätter då den commiten igen, inte den trasiga:
 
@@ -94,7 +95,7 @@ Gör så här när en ny version gör appen trasig, till exempel om rökningstes
 
 3.  **Så ser du att den förra versionen är tillbaka:** körningen blir grön, rökningstestet kräver den gamla commitens id och får det, och `/health` svarar `"status": "healthy"`:
 
-    curl https://app-waypoint-saenkky.azurewebsites.net/health
+        curl https://app-waypoint-saenkky.azurewebsites.net/health
 
 4.  **Laga `main`.** Den trasiga commiten ligger annars kvar och driftsätts igen vid nästa push:
 

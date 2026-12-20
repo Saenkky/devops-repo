@@ -1,6 +1,7 @@
 # Incident report
 
 **Datum:** 2026-12-19
+
 **Kort:** Driftsättningen till en nyskapad App Service misslyckades med HTTP 504. En omkörning löste det.
 
 ## Timeline

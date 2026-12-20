@@ -18,8 +18,8 @@ Appen och planen tas bort när de inte används, för att de kostar. Pipelinen b
 
 1.  Installera Azure CLI och GitHub CLI, och logga in:
 
-    az login
-    gh auth login
+        az login
+        gh auth login
 
 2.  Stå i repots rotmapp och kontrollera att pipelinens identitet finns:
 
@@ -69,8 +69,8 @@ Steg för steg:
 
 **Bygga upp allt från en tom resursgrupp**, utan någon ändring i koden:
 
-    gh workflow run infra-deploy-pipeline.yml
-    gh run watch
+        gh workflow run infra-deploy-pipeline.yml
+        gh run watch
 
 Ändringar som bara rör `*.md` eller `docs/` driftsätter inte (`paths-ignore`).
 

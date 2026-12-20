@@ -16,6 +16,8 @@ Svensk tid (loggen på GitHub visar UTC, en timme tidigare).
 - 20:28 Jag körde om bara det misslyckade jobbet med `gh run rerun <id> --failed`.
 - 20:32 Mildrat: omkörningen blev grön, och rökningstestet fick den nya versionen att svara på `/health`.
 
+[Körningen på GitHub](https://github.com/Saenkky/devops-repo/actions/runs/50528986070)
+
 ## Cause
 
 **Vad som utlöste felet:** appen var helt ny. Bicep skapade den, och direkt efteråt försökte pipelinen driftsätta koden. Kudu, Azures tjänst som tar emot zip-filen och kör `npm install`, startade på en kall maskin och svarade inte i tid.
@@ -33,7 +35,7 @@ Felet låg inte i koden: testerna var gröna, och samma commit gick igenom vid o
 
 ## What I am doing about it
 
-- **Runbooken får en rad om felet:** blir _Deploy to App Service_ rött med `HTTP_504` på en nyskapad app, kör om det misslyckade jobbet med `gh run rerun <id> --failed`. **Klart:** 2026-12-20.
+- **Runbooken får en rad om felet:** blir _Deploy to App Service_ rött med `HTTP_504` på en nyskapad app, kör om det misslyckade jobbet med `gh run rerun <id> --failed`. **Klart:** 2026-12-20, se [runbooken](runbook.md).
 - **Deploy-skriptet kan försöka igen själv** vid 504, några gånger med en paus emellan, på samma sätt som `health-check.sh` redan gör. **Inte gjort:** det är en möjlig förbättring efter kursen.
 
 ## AI support
@@ -42,6 +44,7 @@ Felet låg inte i koden: testerna var gröna, och samma commit gick igenom vid o
 
 **Vad som hjälpte:**
 
+- AI:n ställde upp rapporten under mallens rubriker utifrån mina anteckningar och tider. Jag har läst varje rad och kontrollerat tider och loggrader mot GitHub.
 - AI:n påminde mig om att läsa loggen innan jag ändrade något.
 - Kommandot `gh run view <id> --log-failed | grep -i -E "error|failed|status|==>"` plockade fram felraden.
 - AI:n kände igen 504 och Kudu som ett känt problem med nya appar, som också nämns i modul 06.
